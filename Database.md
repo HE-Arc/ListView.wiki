@@ -1,3 +1,4 @@
 # Schema
 
-![](https://i.imgur.com/ubBb5Bh.png)
+![](https://i.imgur.com/LGp19a7.png)
+
