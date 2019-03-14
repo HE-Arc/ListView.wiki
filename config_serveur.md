@@ -91,6 +91,31 @@ server {
 
 ```
 
+## Configuration UWSGI
+Ci-dessous, la configuration de UWSGI, ou `chdir` doit pointer à la racine du projet Django, la ou est le fichier `manage.py`.
+
+```
+[uwsgi]
+plugin=python3
+
+; Socket must be writable by nginx.
+socket=/tmp/uwsgi.sock
+chmod-socket=777
+uid=www-data
+gid=www-data
+
+; Environment variables from the container.
+envdir=/etc/container_environment
+; Application should exist within a virtualenv.
+chdir=/var/www/ListView/current/backend/
+virtualenv=/var/www/ListView/shared/env
+module=backend.wsgi:application
+
+; Logging
+logto=/var/www/logs/uwsgi.log
+
+```
+
 # Capistrano
 La configuration du fichier `production.rb` pour déployer le front end également.
 
